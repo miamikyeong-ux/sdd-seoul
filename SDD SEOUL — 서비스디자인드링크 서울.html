@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#events -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDD SEOUL — 서비스디자인드링크 서울</title>
+<meta name="description" content="글로벌 서비스디자인 커뮤니티 — 서비스디자인드링크 서울 / Global Service Design Community">
+<link rel="icon" href="https://cdn.imweb.me/thumbnail/20241127/10fc1816f2d44.png">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./SDD SEOUL — 서비스디자인드링크 서울_files/css2" rel="stylesheet">
+<style>
+/* ─── RESET & ROOT ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --y:#ffbf1d;
+  --yd:#d9a000;
+  --bk:#0e0e0e;
+  --dk:#181818;
+  --mid:#2e2e2e;
+  --gr:#7a7a7a;
+  --lgr:#f3f3f1;
+  --wh:#ffffff;
+  --sw:220px;
+  --lang-h:36px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --trans:.28s var(--ease);
+}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--wh);color:var(--bk);
+  overflow-x:hidden;
+}
+
+/* ─── LANGUAGE BAR (top fixed strip) ─── */
+.lang-bar{
+  position:fixed;top:0;left:0;right:0;height:var(--lang-h);
+  background:var(--bk);border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:0 1.5rem;gap:4px;z-index:400;
+}
+.lang-btn{
+  font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:2px;border:none;cursor:pointer;
+  transition:var(--trans);background:transparent;color:rgba(255,255,255,.3);
+}
+.lang-btn.active{background:var(--y);color:var(--bk)}
+.lang-btn:hover:not(.active){color:var(--wh)}
+.lang-sep{color:rgba(255,255,255,.15);font-size:11px;user-select:none}
+
+/* ─── SIDEBAR ─── */
+.sb{
+  position:fixed;
+  top:var(--lang-h);left:0;
+  width:var(--sw);
+  height:calc(100vh - var(--lang-h));
+  background:var(--bk);
+  display:flex;flex-direction:column;
+  z-index:300;
+  border-right:1px solid rgba(255,255,255,.05);
+  transition:transform var(--trans);
+}
+.sb-logo{
+  padding:1.6rem 1.4rem 1.4rem;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  text-decoration:none;display:block
+}
+.sb-logo-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--y);color:var(--bk);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:17px;letter-spacing:.08em;
+  padding:4px 10px 3px;border-radius:3px;margin-bottom:.45rem
+}
+.sb-logo-sub{
+  font-size:9px;color:rgba(255,255,255,.28);
+  font-family:'Montserrat',sans-serif;
+  letter-spacing:.1em;text-transform:uppercase;display:block
+}
+.sb-nav{
+  flex:1;padding:1.1rem 0;
+  display:flex;flex-direction:column;gap:1px;
+  overflow-y:auto;
+}
+.nav-a{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 1.4rem;
+  color:rgba(255,255,255,.38);
+  text-decoration:none;
+  font-family:'Montserrat',sans-serif;
+  font-size:9.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  border-left:2px solid transparent;
+  transition:var(--trans);cursor:pointer;
+  position:relative;
+}
+.nav-a::after{
+  content:'';position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);
+  width:4px;height:4px;border-radius:50%;background:var(--y);
+  opacity:0;transition:var(--trans);
+}
+.nav-a:hover,.nav-a.on{
+  color:var(--y);
+  border-left-color:var(--y);
+  background:rgba(255,191,29,.04);
+}
+.nav-a.on::after{opacity:1}
+.nav-a-num{
+  font-size:8px;color:rgba(255,255,255,.15);
+  font-family:'Montserrat',sans-serif;font-weight:400;
+  margin-left:auto;
+}
+.sb-foot{
+  padding:1.1rem 1.4rem;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.sb-foot a{
+  display:block;color:rgba(255,255,255,.25);text-decoration:none;
+  font-size:9px;font-family:'Montserrat',sans-serif;letter-spacing:.07em;
+  margin-bottom:4px;transition:color .2s;
+}
+.sb-foot a:hover{color:var(--y)}
+.sb-insta{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:.5rem;
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);
+  text-decoration:none;font-family:'Montserrat',sans-serif;
+  font-size:9px;font-weight:600;letter-spacing:.1em;
+  padding:6px 10px;border-radius:3px;transition:var(--trans);
+}
+.sb-insta:hover{background:var(--y);color:var(--bk)}
+
+/* ─── HAMBURGER ─── */
+.hbg{
+  display:none;position:fixed;
+  top:calc(var(--lang-h) + .75rem);right:1rem;z-index:350;
+  width:42px;height:42px;background:var(--bk);border:none;
+  border-radius:3px;cursor:pointer;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.hbg span{display:block;width:20px;height:1.5px;background:var(--y);transition:var(--trans)}
+.ovl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:299}
+.ovl.show{display:block}
+
+/* ─── MAIN WRAPPER ─── */
+.main{
+  margin-left:var(--sw);
+  padding-top:var(--lang-h);
+  min-height:100vh;
+}
+
+/* ─── SECTION BASE ─── */
+section{padding:5.5rem 3.5rem}
+section:nth-child(even){background:var(--lgr)}
+
+.sec-eyebrow{
+  font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.25em;text-transform:uppercase;color:var(--y);
+  display:flex;align-items:center;gap:10px;margin-bottom:.65rem;
+}
+.sec-eyebrow::after{content:'';display:block;height:1px;width:32px;background:var(--y);}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,3.5vw,52px);
+  color:var(--bk);line-height:1;
+  letter-spacing:.04em;margin-bottom:1.25rem;
+}
+.sec-body{
+  font-size:14px;line-height:1.9;color:#555;
+  max-width:620px;font-weight:300;
+}
+
+/* ─── HERO ─── */
+#hero{
+  padding:0;border:none;background:var(--bk);
+  min-height:calc(100vh - var(--lang-h));
+  display:grid;grid-template-columns:55% 45%;
+  position:relative;overflow:hidden;
+}
+.hero-l{
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:4rem 3rem 3.5rem;
+  position:relative;z-index:2;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:7px;
+  color:rgba(255,191,29,.6);
+  font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero-kicker::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--y);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,7vw,96px);
+  color:var(--wh);line-height:.95;
+  letter-spacing:.04em;margin-bottom:1.1rem;
+}
+.hero-h1 .accent{color:var(--y)}
+.hero-desc{
+  font-size:13px;line-height:1.85;
+  color:rgba(255,255,255,.45);
+  max-width:420px;margin-bottom:2.25rem;
+  font-weight:300;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--y);color:var(--bk);
+  font-family:'Montserrat',sans-serif;font-weight:700;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  padding:13px 24px;text-decoration:none;border-radius:2px;
+  width:fit-content;transition:var(--trans);
+}
+.hero-cta:hover{background:var(--wh);transform:translateY(-2px)}
+.hero-cta svg{transition:transform .2s}
+.hero-cta:hover svg{transform:translateX(3px)}
+
+.hero-stats{
+  display:flex;gap:2rem;margin-top:3.5rem;
+  padding-top:2rem;border-top:1px solid rgba(255,255,255,.06);
+}
+.stat-n{
+  font-family:'Bebas Neue',sans-serif;font-size:30px;
+  color:var(--y);letter-spacing:.04em;line-height:1;
+}
+.stat-l{
+  font-size:9px;color:rgba(255,255,255,.25);margin-top:3px;
+  letter-spacing:.1em;text-transform:uppercase;
+  font-family:'Montserrat',sans-serif;
+}
+
+.hero-r{position:relative;overflow:hidden;background:var(--dk)}
+.hero-r img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:.65;transition:transform 10s ease;
+  display:block;
+}
+.hero-r:hover img{transform:scale(1.06)}
+.hero-r-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,var(--bk) 0%,rgba(14,14,14,.2) 40%,transparent 70%);
+}
+
+/* ─── EVENTS ─── */
+#events .ev-list{margin-top:3rem}
+.ev-item{
+  display:grid;grid-template-columns:108px 1fr;
+  border-top:1px solid #e2e2e2;
+  padding:2.5rem 0;align-items:start;
+}
+.ev-item:last-child{border-bottom:1px solid #e2e2e2}
+.ev-date-col{padding-right:2rem;padding-top:.2rem}
+.ev-day{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:38px;color:var(--bk);line-height:1;letter-spacing:.04em;
+}
+.ev-moy{
+  font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:600;
+  color:var(--gr);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;
+}
+.ev-type{
+  display:inline-block;background:var(--y);color:var(--bk);
+  font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  padding:3px 8px;border-radius:2px;margin-bottom:.6rem;
+}
+.ev-h3{
+  font-family:'Montserrat',sans-serif;font-weight:700;
+  font-size:16.5px;color:var(--bk);line-height:1.35;margin-bottom:.3rem;
+}
+.ev-sub{font-size:12px;color:var(--gr);margin-bottom:.8rem;line-height:1.5}
+
+/* photo grids */
+.ph{margin:.8rem 0;border-radius:4px;overflow:hidden;line-height:0}
+.ph.p1 img{width:100%;height:280px;object-fit:cover;display:block}
+.ph.p2{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.ph.p2 img{width:100%;height:165px;object-fit:cover;display:block}
+.ph.p3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.ph.p3 img{width:100%;height:150px;object-fit:cover;display:block}
+.ph img{transition:transform .5s var(--ease)}
+.ph:hover img{transform:scale(1.02)}
+
+.ev-p{font-size:13px;color:#4a4a4a;line-height:1.85;margin-bottom:.75rem;max-width:640px;font-weight:300}
+.ev-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.85rem}
+.tag{
+  font-size:10.5px;color:var(--gr);
+  background:#ebebeb;padding:2px 9px;border-radius:100px;
+}
+.ev-loc{
+  font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:600;
+  color:#bbb;letter-spacing:.05em;
+}
+
+/* quote */
+.ev-q{
+  background:var(--bk);padding:1.6rem 1.8rem 1.6rem 2.5rem;
+  margin:.8rem 0;border-radius:3px;position:relative;
+}
+.ev-q::before{
+  content:'\201C';position:absolute;top:0;left:.8rem;
+  font-family:Georgia,serif;font-size:56px;color:var(--y);
+  line-height:1;opacity:.45;
+}
+.ev-q p{font-size:13px;line-height:1.85;color:rgba(255,255,255,.7);font-style:italic}
+.ev-q cite{
+  display:block;margin-top:.65rem;
+  font-family:'Montserrat',sans-serif;font-size:9px;
+  font-weight:700;color:var(--y);letter-spacing:.1em;
+}
+
+/* speakers box */
+.ev-spk{
+  background:#f7f7f5;border:1px solid #e5e5e5;
+  border-radius:3px;padding:.85rem 1.1rem;margin:.8rem 0;
+}
+.ev-spk-title{font-size:10px;font-weight:700;color:var(--bk);
+  font-family:'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:.55rem;}
+.ev-spk p{font-size:12.5px;color:#505050;line-height:1.7;margin-bottom:.35rem}
+
+/* highlight bar */
+.ev-hi{
+  background:#fffaec;border-left:3px solid var(--y);
+  padding:.75rem 1.1rem;margin:.75rem 0;
+  font-size:12.5px;color:#444;border-radius:0 3px 3px 0;line-height:1.7;
+}
+.ev-hi strong{color:var(--bk)}
+
+/* link */
+.ev-link{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;color:var(--yd);text-decoration:none;
+  font-family:'Montserrat',sans-serif;font-weight:600;
+  letter-spacing:.04em;transition:.2s;margin:.35rem 0 .85rem;
+}
+.ev-link:hover{color:var(--bk)}
+
+/* ─── ARCHIVE ─── */
+#archive .arch-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1px;border:1px solid #ddd;margin-top:3rem;
+  background:#ddd;
+}
+.arch-card{
+  background:var(--wh);overflow:hidden;cursor:pointer;
+  transition:var(--trans);
+}
+.arch-card:hover{background:#fafaf8}
+.arch-imgw{overflow:hidden;height:210px;background:#e8e8e8}
+.arch-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .55s var(--ease);
+}
+.arch-card:hover .arch-img{transform:scale(1.05)}
+.arch-body{padding:1.1rem 1.2rem;border-top:1px solid #eee}
+.arch-tag{
+  font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--yd);margin-bottom:.4rem;
+}
+.arch-title{
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;
+  color:var(--bk);line-height:1.45;margin-bottom:.25rem;
+}
+.arch-date{font-size:11px;color:var(--gr);font-family:'Montserrat',sans-serif}
+
+/* ─── ABOUT ─── */
+#about .about-grid{
+  display:grid;grid-template-columns:1fr 380px;
+  gap:4rem;margin-bottom:4.5rem;align-items:start;
+}
+.about-text .sec-body+.sec-body{margin-top:1rem}
+.about-callout{
+  background:var(--bk);color:var(--y);
+  font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;
+  line-height:1.15;padding:2rem;border-radius:3px;margin-top:1.5rem;
+}
+.about-callout small{
+  display:block;font-family:'Montserrat',sans-serif;font-size:9px;
+  font-weight:700;color:rgba(255,191,29,.4);letter-spacing:.15em;
+  text-transform:uppercase;margin-top:.75rem;
+}
+.about-img-wrap{position:relative}
+.about-img-wrap img{width:100%;border-radius:3px;display:block}
+.about-img-badge{
+  position:absolute;bottom:-1rem;right:-1rem;
+  background:var(--y);color:var(--bk);
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.08em;
+  padding:.85rem 1.1rem;border-radius:3px;line-height:1.2;
+}
+
+/* organizers */
+.org-wrap{margin-top:4rem}
+.org-hdg{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;
+  color:var(--bk);display:inline-block;
+  border-bottom:2px solid var(--y);padding-bottom:.6rem;margin-bottom:2rem;
+}
+.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.org-card{border:1px solid #e5e5e5;border-radius:3px;overflow:hidden}
+.org-photo{
+  width:100%;height:230px;object-fit:cover;object-position:top center;
+  display:block;filter:grayscale(100%);
+  transition:filter .4s var(--ease);
+}
+.org-card:hover .org-photo{filter:none}
+.org-info{padding:1.1rem 1.25rem;background:var(--bk)}
+.org-name{
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.5px;
+  color:var(--y);margin-bottom:5px;
+}
+.org-role{font-size:11px;color:rgba(255,255,255,.45);line-height:1.65}
+
+/* org photo gallery */
+.org-gallery{margin-top:2.5rem}
+.org-gal-label{
+  font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--gr);margin-bottom:.85rem;
+}
+.org-gal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.org-gal-grid img{
+  width:100%;aspect-ratio:1;object-fit:cover;
+  display:block;border-radius:2px;
+  transition:opacity .2s;cursor:pointer;
+}
+.org-gal-grid img:hover{opacity:.8}
+
+/* partners */
+.partners-wrap{margin-top:4rem;padding-top:3.5rem;border-top:1px solid #e5e5e5}
+.p-hdg{
+  font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gr);margin-bottom:1.25rem;
+}
+.p-banner{width:100%;border-radius:3px;display:block;margin-bottom:1.25rem}
+.p-logo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.p-logo-grid img{
+  width:100%;aspect-ratio:16/9;object-fit:contain;
+  background:#f2f2f0;padding:5px;border-radius:2px;
+  filter:grayscale(100%);opacity:.55;
+  transition:var(--trans);cursor:pointer;
+}
+.p-logo-grid img:hover{filter:none;opacity:1;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--y) !important;padding:5rem 3.5rem}
+#contact .sec-eyebrow{color:rgba(0,0,0,.4)}
+#contact .sec-eyebrow::after{background:rgba(0,0,0,.25)}
+#contact .sec-title{color:var(--bk)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2.5rem;align-items:start}
+.cbox{background:var(--bk);padding:2.25rem;border-radius:3px;color:var(--wh)}
+.cbox p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.5);margin-bottom:1.25rem;font-weight:300}
+.c-email{
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.5px;
+  color:var(--y);text-decoration:none;
+  border-bottom:1.5px solid rgba(255,191,29,.3);
+  padding-bottom:1px;transition:border-color .2s;
+}
+.c-email:hover{border-bottom-color:var(--y)}
+.c-sns{display:flex;gap:.65rem;margin-top:1.35rem}
+.c-sns-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);
+  text-decoration:none;font-family:'Montserrat',sans-serif;
+  font-size:9.5px;font-weight:700;letter-spacing:.1em;
+  padding:8px 14px;border-radius:2px;transition:var(--trans);
+}
+.c-sns-btn:hover{background:var(--y);color:var(--bk)}
+.c-right p{font-size:14px;line-height:1.85;color:rgba(0,0,0,.65);font-weight:300}
+.c-right strong{font-weight:700;color:var(--bk)}
+.c-og-img{
+  width:100%;border-radius:3px;display:block;margin-top:1.5rem;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--bk);color:rgba(255,255,255,.2);text-align:center;
+  padding:1.6rem 2rem;
+  font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.07em;
+}
+footer a{color:rgba(255,191,29,.6);text-decoration:none;transition:.2s}
+footer a:hover{color:var(--y)}
+
+/* ─── i18n CONTENT ─── */
+[data-en],[data-ko]{transition:opacity .2s}
+html[lang="ko"] [data-en]{display:none}
+html[lang="en"] [data-ko]{display:none}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:980px){
+  :root{--sw:0px}
+  .sb{transform:translateX(-100%);width:260px;
+    transition:transform .3s var(--ease)}
+  .sb.open{transform:translateX(0)}
+  .hbg{display:flex}
+  .main{margin-left:0}
+  #hero{grid-template-columns:1fr}
+  .hero-r{height:300px;order:-1}
+  .hero-r-grad{background:linear-gradient(to bottom,var(--bk) 0%,transparent 35%)}
+  section{padding:3.5rem 1.5rem}
+  #contact{padding:3.5rem 1.5rem}
+  .ev-item{grid-template-columns:76px 1fr}
+  .ev-day{font-size:28px}
+  #about .about-grid{grid-template-columns:1fr;gap:2rem}
+  .org-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .org-gal-grid{grid-template-columns:repeat(4,1fr)}
+  .p-logo-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:580px){
+  .ev-item{grid-template-columns:1fr}
+  .ev-date-col{padding-right:0;padding-bottom:.65rem}
+  .org-grid{grid-template-columns:1fr}
+  .arch-grid{grid-template-columns:1fr 1fr !important}
+  .org-gal-grid{grid-template-columns:repeat(3,1fr)}
+  .p-logo-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-h1{font-size:52px}
+}
+@media(max-width:380px){
+  .arch-grid{grid-template-columns:1fr !important}
+}
+</style>
+</head>
+<body>
+
+<!-- overlay -->
+<div class="ovl" id="ovl" onclick="closeSB()"></div>
+
+<!-- hamburger -->
+<button class="hbg" id="hbg" onclick="toggleSB()" aria-label="메뉴">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- ══════════ LANGUAGE BAR ══════════ -->
+<div class="lang-bar">
+  <button class="lang-btn active" id="btn-ko" onclick="setLang(&#39;ko&#39;)">KO</button>
+  <span class="lang-sep">·</span>
+  <button class="lang-btn" id="btn-en" onclick="setLang(&#39;en&#39;)">EN</button>
+</div>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<nav class="sb" id="sb">
+  <a class="sb-logo" href="file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#hero" onclick="mob()">
+    <div class="sb-logo-badge">SDD SEOUL</div>
+    <span class="sb-logo-sub" data-ko="">서비스디자인드링크 서울</span>
+    <span class="sb-logo-sub" data-en="">Service Design Drinks Seoul</span>
+  </a>
+  <div class="sb-nav">
+    <a class="nav-a on" href="file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#hero" onclick="mob()">
+      <span data-ko="">홈</span><span data-en="">Home</span>
+      <span class="nav-a-num">00</span>
+    </a>
+    <a class="nav-a" href="file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#events" onclick="mob()">
+      <span data-ko="">이벤트</span><span data-en="">Events</span>
+      <span class="nav-a-num">01</span>
+    </a>
+    <a class="nav-a" href="file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#archive" onclick="mob()">
+      <span data-ko="">아카이브</span><span data-en="">Archive</span>
+      <span class="nav-a-num">02</span>
+    </a>
+    <a class="nav-a" href="file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#about" onclick="mob()">
+      <span data-ko="">소개</span><span data-en="">About</span>
+      <span class="nav-a-num">03</span>
+    </a>
+    <a class="nav-a" href="file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#contact" onclick="mob()">
+      <span data-ko="">연락처</span><span data-en="">Contact</span>
+      <span class="nav-a-num">04</span>
+    </a>
+  </div>
+  <div class="sb-foot">
+    <a href="mailto:sddseoul@gmail.com">sddseoul@gmail.com</a>
+    <a href="https://www.servicedesignseoul.com/" target="_blank">servicedesignseoul.com ↗</a>
+    <a class="sb-insta" href="https://www.instagram.com/sdd.seoul" target="_blank">
+      ⬡ @sdd.seoul
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="main">
+
+<!-- ━━━━━━━━━ HERO ━━━━━━━━━ -->
+<section id="hero" style="padding:0;border:none;background:var(--bk)">
+  <div class="hero-l">
+    <div class="hero-kicker">Seoul, Korea 🇰🇷 &nbsp;·&nbsp; Since 2022</div>
+    <h1 class="hero-h1">
+      <span data-ko="">서비스디자인<br>드링크 <span class="accent">서울</span></span>
+      <span data-en="">Service Design<br>Drinks <span class="accent">Seoul</span></span>
+    </h1>
+    <p class="hero-desc">
+      <span data-ko="">2022년부터 현재까지 다양한 이벤트들을 통해 한국에서의 서비스디자인의 활용과 확장, 적용사례를 전파하고 있습니다. 글로벌 커뮤니티들과 연계하여 서비스디자이너들의 미래 비전을 이야기합니다.</span>
+      <span data-en="">Since 2022, we've been spreading service design practices across Korea through events, workshops, and global collaborations — shaping the future of service designers together.</span>
+    </p>
+    <a class="hero-cta" href="file:///Users/joungmikyeong/Downloads/sdd_seoul_v2.html#events">
+      <span data-ko="">이벤트 보기</span><span data-en="">View Events</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+    <div class="hero-stats">
+      <div><div class="stat-n">2022</div><div class="stat-l" data-ko="">시작연도</div><div class="stat-l" data-en="">Founded</div></div>
+      <div><div class="stat-n">10+</div><div class="stat-l" data-ko="">이벤트</div><div class="stat-l" data-en="">Events</div></div>
+      <div><div class="stat-n">500+</div><div class="stat-l" data-ko="">참가자</div><div class="stat-l" data-en="">Participants</div></div>
+      <div><div class="stat-n">5+</div><div class="stat-l" data-ko="">글로벌 파트너</div><div class="stat-l" data-en="">Global Partners</div></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <!-- AI & 서비스디자인 미래 컨퍼런스 2023 — 마루 대형 이벤트 현장 -->
+    <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/c265438dfd3fd.jpg" alt="SDD SEOUL 이벤트 현장" loading="eager">
+    <div class="hero-r-grad"></div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ EVENTS ━━━━━━━━━ -->
+<section id="events" style="background:var(--wh)">
+  <div class="sec-eyebrow" data-ko="">이벤트</div>
+  <div class="sec-eyebrow" data-en="">Events</div>
+  <h2 class="sec-title" data-ko="">지난 이벤트들</h2>
+  <h2 class="sec-title" data-en="">Past Events</h2>
+  <p class="sec-body" data-ko="">서비스디자인드링크 서울이 진행해온 워크샵, 컨퍼런스, 세미나, 네트워킹 이벤트들입니다.</p>
+  <p class="sec-body" data-en="">Workshops, conferences, seminars, and networking events hosted by SDD Seoul.</p>
+
+  <div class="ev-list">
+
+    <!-- 1. 미래 컨텍스트 워크샵 2025 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">27</div>
+        <div class="ev-moy">Sep<br>2025</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">워크샵</div>
+        <div class="ev-type" data-en="">Workshop</div>
+        <h3 class="ev-h3" data-ko="">[워크샵] 함께 만드는 미래 컨텍스트 워크샵 2025</h3>
+        <h3 class="ev-h3" data-en="">[Workshop] Co-designing Futures Context Workshop 2025</h3>
+        <p class="ev-sub">Co-designing Futures — <span data-ko="">서울 예술인 지원 센터</span><span data-en="">Seoul Artists Support Center</span></p>
+        <!-- 워크샵 현장 2장 + 단체사진 -->
+        <div class="ph p2">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/03a6a826acc55.jpg" alt="미래 컨텍스트 워크샵 2025 — 카드게임 활동" loading="lazy">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/4c9ec95cae452.jpg" alt="미래 컨텍스트 워크샵 2025 — 그룹 활동" loading="lazy">
+        </div>
+        <div class="ph p1" style="margin-top:3px">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/8121966837080.png" alt="미래 컨텍스트 워크샵 2025 — 단체사진" style="height:230px" loading="lazy">
+        </div>
+        <p class="ev-p" data-ko="">적극적으로 사고의 방향을 확산하고, What if 질문을 넘은 <strong>'imagine if'</strong>의 질문을 재미있게 던질 수 있도록 카드 게임을 통해 모두가 함께 참여하는 방식으로 디자인하였습니다.</p>
+        <p class="ev-p" data-en="">Designed as a card-game-driven workshop that invites everyone to move beyond "What if" and ask <strong>'Imagine if'</strong> — expanding thinking together in an engaging, participatory format.</p>
+        <p class="ev-p" data-ko="">각 주제마다 다양한 컨텍스트 요인들과 세계관들이 탄생하였습니다:<br>
+          · 미디어와 기술의 변화가 "인간의 경험의 의미와 가치를 어떻게 변화시킬까?"<br>
+          · 미디어와 기술의 변화가 "인간의 사고방식, 창의성, 생산성을 어떻게 재정의할까?"<br>
+          · 미디어와 기술의 변화가 "정체성 확립과 메세지 확산의 상호 관계에 어떤 영향을 미칠까?"</p>
+        <p class="ev-p" data-en="">Each theme generated diverse context factors and worldviews:<br>
+          · How might media &amp; technology change "the meaning and value of human experience"?<br>
+          · How might media &amp; technology "redefine human thinking, creativity, and productivity"?<br>
+          · How might media &amp; technology "influence the relationship between identity and message?"</p>
+        <div class="ev-tags">
+          <span class="tag">#서비스디자인</span><span class="tag">#컨텍스트요인</span>
+          <span class="tag">#게임형워크샵</span><span class="tag">#미래시나리오</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">서울 예술인 지원 센터 · 2025.09.27 SAT</span><span data-en="">Seoul Artists Support Center · Sep 27, 2025</span></div>
+      </div>
+    </div>
+
+    <!-- 2. SDN NextGen 2025 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">12</div>
+        <div class="ev-moy">Apr<br>2025</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">컨퍼런스</div>
+        <div class="ev-type" data-en="">Conference</div>
+        <h3 class="ev-h3">SDD SEOUL × SDN Next Gen Conference 2025</h3>
+        <p class="ev-sub">"Dare to Impact" — <span data-ko="">서울예술인지원센터 아고다</span><span data-en="">Agoda, Seoul Artists Support Center</span></p>
+        <!-- SDN NextGen 2025 대형 단체사진 (검증됨) -->
+        <div class="ph p1">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/4da76589fd58f.jpg" alt="SDD SEOUL X SDN Next Gen Conference 2025" loading="lazy">
+        </div>
+        <p class="ev-p" data-ko="">"Dare to Impact"를 주제로 열린 글로벌 하이브리드 컨퍼런스. SDN Young talent board의 Next GEN 컨퍼런스의 한국 로컬 파트너로 서울에서 오프라인 이벤트를 진행하였습니다. 서비스 디자인에서 대담하고 변혁적인 행동을 장려합니다.</p>
+        <p class="ev-p" data-en="">A global hybrid conference themed "Dare to Impact." SDD Seoul served as the Korean local partner for SDN Young Talent Board's Next Gen Conference, hosting in-person events in Seoul.</p>
+        <p class="ev-p" data-ko="">다양한 학교의 학생들로 구성된 팀으로 서비스디자인 과정을 경험하며, 관찰 가능한 트렌드를 바탕으로 미래 시나리오를 그리고 디자인적 대응을 시각화하는 참여형 워크샵 및 미래 신문 제작을 진행하였습니다.</p>
+        <p class="ev-p" data-en="">Student teams from multiple universities experienced the service design process, visualized future scenarios based on observable trends, and created future newspapers.</p>
+        <div class="ev-hi">
+          <strong data-ko="">탐구 트렌드 6가지:</strong><strong data-en="">6 Explored Trends:</strong><br>
+          E-Commerce · Healthcare · Education · Public Innovation · Urban Structure · Food
+        </div>
+        <p class="ev-p" data-ko="">성신여자대학교, 이화여자대학교, 경희대, 한림대가 파트너쉽 대학으로, 대학생 서비스디자인학회 크리솔이 파트너로 참여했습니다.</p>
+        <p class="ev-p" data-en="">Partner universities: Sungshin Women's University, Ewha Womans University, Kyung Hee University, and Hallym University. Crisol student service design association also participated as a partner.</p>
+        <div class="ev-tags">
+          <span class="tag">#서비스디자인</span><span class="tag">#SDN</span>
+          <span class="tag">#글로벌협업</span><span class="tag">#미래시나리오</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">서울예술인지원센터 아고다 · 2025.04.12 SAT</span><span data-en="">Agoda, Seoul Artists Support Center · Apr 12, 2025</span></div>
+      </div>
+    </div>
+
+    <!-- 3. 비르깃 마거 세미나 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">28</div>
+        <div class="ev-moy">Nov<br>2024</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">세미나</div>
+        <div class="ev-type" data-en="">Seminar</div>
+        <h3 class="ev-h3" data-ko="">[세미나] 비르깃 마거 초청 세미나 🇰🇷 — 서비스디자인을 통한 공공부문 확산</h3>
+        <h3 class="ev-h3" data-en="">[Seminar] Birgit Mager Invited Seminar 🇰🇷 — Public Sector Innovation through Service Design</h3>
+        <p class="ev-sub" data-ko="">한국디자인진흥원 × 서비스디자인드링크 서울</p>
+        <p class="ev-sub" data-en="">Korea Institute of Design Promotion × SDD Seoul</p>
+        <!-- 비르깃 마거 세미나 현장 사진 (740×872, 검증됨) -->
+        <div class="ph p1">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/89305d11982d6.png" alt="비르깃 마거 초청 세미나 — 강연 및 네트워킹 현장" loading="lazy">
+        </div>
+        <div class="ev-q">
+          <p data-ko="">"서비스 디자인은 마라톤과 같아서, 인내심과 장기적인 전략이 필요합니다. 작은 성공을 기반으로 지속가능성을 모색하고, 시민 참여, 조직 문화 변화, 디지털 전환 등을 통해 긍정적 변화를 촉진하고자 합니다."</p>
+          <p data-en="">"Service design is like a marathon — it requires patience and long-term strategy. We seek sustainability based on small successes, and aim to drive positive change through citizen participation, cultural shifts, and digital transformation."</p>
+          <cite>— Birgit Mager, 2024.11.28, Korea</cite>
+        </div>
+        <p class="ev-p" data-ko="">Birgit Mager는 서비스디자인네트워크(SDN)의 공동 창립자이자 현재 대표이자 독일 쾰른국제디자인학교(KISD)의 서비스디자인 교수로, 10년 만에 한국을 방문하여 서비스디자인의 공공부문 확산에 대한 강의를 진행하였습니다. SDD 서울은 한국디자인진흥원과 함께 네트워킹 세션을 진행하였습니다.</p>
+        <p class="ev-p" data-en="">Birgit Mager, co-founder and president of SDN and professor at KISD, visited Korea for the first time in 10 years to lecture on service design's role in the public sector. SDD Seoul co-hosted a networking session with the Korea Institute of Design Promotion.</p>
+        <div class="ev-tags">
+          <span class="tag">#비르깃마거</span><span class="tag">#공공부문</span>
+          <span class="tag">#글로벌협업</span><span class="tag">#한국디자인진흥원</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">코리아디자인센터 지하1층 DK캠퍼스 · 2024.11.28 THU</span><span data-en="">DK Campus, Korea Design Center · Nov 28, 2024</span></div>
+      </div>
+    </div>
+
+    <!-- 4. 스타트업 인사이트 아웃 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">18</div>
+        <div class="ev-moy">Oct<br>2024</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">토크&amp;네트워킹</div>
+        <div class="ev-type" data-en="">Talk &amp; Networking</div>
+        <h3 class="ev-h3" data-ko="">[토크&amp;네트워킹] SDD SEOUL 스타트업 인사이트 아웃</h3>
+        <h3 class="ev-h3" data-en="">[Talk &amp; Networking] SDD SEOUL Startup Insight Out</h3>
+        <p class="ev-sub" data-ko="">"고객 경험의 인사이트를 기반으로 스타트업 서비스와 조직의 성장 고민하기"</p>
+        <p class="ev-sub" data-en="">"Growing startup services and organizations based on customer experience insights"</p>
+        <!-- 스타트업 인사이트 아웃 네트워킹 현장 (740×714, 검증됨) -->
+        <div class="ph p1">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/784756784434a.jpg" alt="SDD SEOUL 스타트업 인사이트 아웃 — 네트워킹 현장" loading="lazy">
+        </div>
+        <p class="ev-p" data-ko="">서비스디자인이 사용자와 함께 어떻게 문제를 발굴하고 해결할 수 있는지 알아보며, 그 문제 해결을 위한 경험 전략 방향을 협력을 통해 도모하는 방법에 대해 영감을 얻고 네트워킹을 하는 시간을 가졌다.</p>
+        <p class="ev-p" data-en="">An event exploring how service design can uncover and solve problems together with users, and how collaborative experience strategies can be developed — plus time for networking and inspiration.</p>
+        <div class="ev-spk">
+          <div class="ev-spk-title" data-ko="">연사</div>
+          <div class="ev-spk-title" data-en="">Speakers</div>
+          <p><strong>손민정</strong> @서비스경험디자인컨설턴트 @제품서비스시스템디자인<br>
+          <span data-ko="">지금 이 서비스의 이슈는 무엇인가요? — 현재 이슈 및 상황 진단하기</span>
+          <span data-en="">What's the issue with this service right now? — Diagnosing current issues</span></p>
+          <p style="margin-top:.4rem"><strong>정영국</strong> @디머스 대표<br>
+          <span data-ko="">모두를 위한 디자인의 타겟팅의 함정</span>
+          <span data-en="">The targeting trap in designing for everyone</span></p>
+        </div>
+        <div class="ev-tags">
+          <span class="tag">#스타트업</span><span class="tag">#네트워킹</span><span class="tag">#서비스디자인활용</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">서울 용산구 크레오 스페이스 · 2024.10.18 FRI</span><span data-en="">Creo Space, Yongsan, Seoul · Oct 18, 2024</span></div>
+      </div>
+    </div>
+
+    <!-- 5. SDN NextGen 2024 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">12</div>
+        <div class="ev-moy">Apr<br>2024</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">컨퍼런스</div>
+        <div class="ev-type" data-en="">Conference</div>
+        <h3 class="ev-h3">SDD SEOUL × SDN Next Gen Conference 2024</h3>
+        <p class="ev-sub" data-ko="">"무한 스레드: 서비스디자인을 통한 융합적 협업" — 마루 180, 마루 360</p>
+        <p class="ev-sub" data-en="">"Infinite Threads: Convergent Collaboration through Service Design" — Maru 180 &amp; 360</p>
+        <!-- SDN NextGen 2024 워크샵 활동 (b3c42188, 검증됨) -->
+        <div class="ph p1">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/b3c42188b37c1.png" alt="SDD SEOUL X SDN Next Gen Conference 2024 — 워크샵 활동" loading="lazy">
+        </div>
+        <p class="ev-p" data-ko="">글로벌 하이브리드 컨퍼런스 SDN Young talent board의 Next GEN 컨퍼런스의 한국 로컬 파트너로 서울에서 오프라인 이벤트를 진행하였습니다. 미래시대의 융합을 위한 서비스디자인의 역할에 대한 워크샵과 컨퍼런스 및 포폴리뷰를 하였고, 전세계에서 동시에 참여한 디자인 챌린지에서 <strong>한국의 2개 팀이 Honorable Mention 수상</strong>하였습니다.</p>
+        <p class="ev-p" data-en="">As Korea's local partner for SDN's Next Gen Conference, SDD Seoul hosted workshops, portfolio reviews, and a global design challenge where <strong>2 Korean teams received Honorable Mention awards</strong> among participants worldwide.</p>
+        <p class="ev-p" data-ko="">성신여자대학교, 이화여자대학교, 정화예술대학교가 파트너쉽 대학으로 참여하였고, 루덴스파트너스에서 후원해주셨습니다.</p>
+        <p class="ev-p" data-en="">Partner universities: Sungshin Women's University, Ewha Womans University, and Junghwa College of Arts. Ludens Partners sponsored the event.</p>
+        <div class="ev-tags">
+          <span class="tag">#SDN</span><span class="tag">#글로벌협업</span>
+          <span class="tag">#하이브리드</span><span class="tag">#서비스디자인</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">마루 180, 마루 360 · 2024.04.12 FRI</span><span data-en="">Maru 180 &amp; Maru 360 · Apr 12, 2024</span></div>
+      </div>
+    </div>
+
+    <!-- 6. 세일보트 워크샵 (SDD 사랑방) -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">01</div>
+        <div class="ev-moy">Jun<br>2024</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">워크샵 · 사랑방모임</div>
+        <div class="ev-type" data-en="">Workshop · Gathering</div>
+        <h3 class="ev-h3" data-ko="">[워크샵] 세일보트 회고 방법론을 활용한 서비스디자인 워크샵 (SDD 사랑방모임)</h3>
+        <h3 class="ev-h3" data-en="">[Workshop] Service Design Workshop using Sailboat Retrospective (SDD Community Gathering)</h3>
+        <p class="ev-sub" data-ko="">종로 로그아웃 1호점</p>
+        <p class="ev-sub" data-en="">Log Out, Jongno</p>
+        <!-- 세일보트 워크샵 / SDD 사랑방 현장 (c58d33b, 사랑방모임 직후 이미지) -->
+        <div class="ph p1">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/c58d33b095d70.jpg" alt="세일보트 회고 워크샵 — SDD 사랑방모임 활동 현장" loading="lazy">
+        </div>
+        <p class="ev-p" data-ko="">2024년 6월 1일, 로그아웃 종로점에서 다양한 서비스디자이너들과 서비스디자인드링크에 그동안 많이 참여해주신 분들, 도움을 주신 분들을 모아 세일보트 회고 방법론을 활용한 워크샵을 진행하였습니다. 앞으로의 서비스디자인드링크의 방향성과 서비스디자인 산업의 발전에 대해서 논의하였습니다.</p>
+        <p class="ev-p" data-en="">On June 1, 2024, service designers and long-time SDD participants gathered at Log Out Jongno to run a workshop using the Sailboat Retrospective methodology — discussing the future direction of SDD Seoul and the service design industry.</p>
+        <div class="ev-tags">
+          <span class="tag">#사랑방모임</span><span class="tag">#회고워크샵</span><span class="tag">#서비스디자인드링크서울</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">종로 로그아웃 1호점 · 2024.06.01 SAT</span><span data-en="">Log Out, Jongno · Jun 1, 2024</span></div>
+      </div>
+    </div>
+
+    <!-- 7. SDD MILAN 글로벌 웨비나 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">30</div>
+        <div class="ev-moy">Mar<br>2024</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">웨비나 · 글로벌 콜라보</div>
+        <div class="ev-type" data-en="">Webinar · Global Collab</div>
+        <h3 class="ev-h3" data-ko="">[웨비나] 서비스디자인드링크 글로벌 콜라보: SDD MILAN</h3>
+        <h3 class="ev-h3" data-en="">[Webinar] SDD Global Collaboration: SDD MILAN</h3>
+        <p class="ev-sub" data-ko="">접근성과 포용성을 위한 한국과 이탈리아의 디자인 사례</p>
+        <p class="ev-sub" data-en="">Design Cases for Accessibility and Inclusion — Korea × Italy</p>
+        <!-- 57edd62389344 — SDD MILAN 텍스트 직후 이미지 (검증됨) -->
+        <div class="ph p1">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/57edd62389344.jpg" alt="SDD MILAN X SDD SEOUL 글로벌 웨비나" loading="lazy">
+        </div>
+        <p class="ev-p" data-ko="">서비스디자인드링크 서울과 서비스디자인드링크 밀라노가 공동으로 주최한 웨비나로, 이탈리아와 한국의 다양한 포용성과 접근성을 위한 디자인 사례를 통해 앞으로의 방향성에 대해서 논의하고 토론하는 시간을 가졌습니다.</p>
+        <p class="ev-p" data-en="">A jointly hosted webinar by SDD Seoul and SDD Milan, exploring Italian and Korean design cases for accessibility and inclusion — discussing the future direction through collaborative dialogue.</p>
+        <div class="ev-spk">
+          <div class="ev-spk-title" data-ko="">이탈리아 연사</div>
+          <div class="ev-spk-title" data-en="">Italian Speakers</div>
+          <p><strong>Claudia Polina</strong> — Italian Government Digital Transformation<br>
+          <span data-ko="">"공공서비스에 접속하여 이용하는 것은 선택이 아니라 권리입니다."</span>
+          <span data-en="">"Accessing and using public services is not a choice, but a right."</span></p>
+          <p style="margin-top:.35rem"><strong>Francesco Bergani</strong> — Politecnico di Milano Design School<br>
+          <span data-ko="">"접근 가능한 디자인은 누군가의 삶을 더 활기차게 만드는 긍정적인 행동입니다."</span>
+          <span data-en="">"Accessible design is a positive act that makes someone's life more vibrant."</span></p>
+          <div class="ev-spk-title" style="margin-top:.65rem" data-ko="">한국 연사</div>
+          <div class="ev-spk-title" style="margin-top:.65rem" data-en="">Korean Speakers</div>
+          <p><strong>정영국</strong> — 디머스 대표, 국민디자인단 서비스디자이너</p>
+          <p style="margin-top:.35rem"><strong>김병수</strong> — 소셜벤처 미션잇 대표, MSV 매거진 편집장</p>
+        </div>
+        <a class="ev-link" href="https://www.youtube.com/watch?v=gNMiLVlWbHs" target="_blank">
+          📺 <span data-ko="">웨비나 전체 영상 보기</span><span data-en="">Watch Full Webinar</span> ↗
+        </a>
+        <div class="ev-tags">
+          <span class="tag">#포용성</span><span class="tag">#접근성</span>
+          <span class="tag">#SDDMilan</span><span class="tag">#글로벌콜라보</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">온라인 (Zoom) · 2024.03.30</span><span data-en="">Online (Zoom) · Mar 30, 2024</span></div>
+      </div>
+    </div>
+
+    <!-- 8. AI와 서비스디자인의 미래 2023 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">09</div>
+        <div class="ev-moy">Sep<br>2023</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">컨퍼런스&amp;워크샵</div>
+        <div class="ev-type" data-en="">Conference &amp; Workshop</div>
+        <h3 class="ev-h3" data-ko="">[컨퍼런스&amp;워크샵] AI와 서비스디자인의 미래에 대해서 이야기하다</h3>
+        <h3 class="ev-h3" data-en="">[Conference &amp; Workshop] Future of AI &amp; Service Design</h3>
+        <p class="ev-sub" data-ko="">'Future of AI &amp; Service Design' — 마루</p>
+        <p class="ev-sub" data-en="">'Future of AI &amp; Service Design' — Maru, Seoul</p>
+        <!-- 8a085946c001d — 네트워킹 섹션 직후 이미지, AI 컨퍼런스 섹션 (검증됨) -->
+        <div class="ph p1">
+          <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/8a085946c001d.jpeg" alt="AI와 서비스디자인의 미래 컨퍼런스 2023" loading="lazy">
+        </div>
+        <p class="ev-p" data-ko="">챗GPT를 중심으로 인공지능 툴에 대한 관심이 높아지는 상황을 반영하여, 디자이너들이 현재 AI 도구를 사용하는 방식 그리고 우리의 일하는 방식에 미치고 있는, 미치게 될 영향을 주제로 연사들의 발표와 워크샵을 진행하였습니다.</p>
+        <p class="ev-p" data-en="">Reflecting the rising interest in AI tools centered around ChatGPT, the event featured speaker talks and workshops on how designers currently use AI and how it will impact the way we work.</p>
+        <div class="ev-spk">
+          <div class="ev-spk-title" data-ko="">연사</div>
+          <div class="ev-spk-title" data-en="">Speakers</div>
+          <p><strong>윤성원</strong> — <span data-ko="">한국 디자인진흥원 수석연구원</span><span data-en="">Senior Researcher, KIDP</span><br>
+          <span data-ko="">'서비스디자인과 AI' — 한국에서의 확산 동향 및 세계적 발전 현황</span>
+          <span data-en="">'Service Design &amp; AI' — Trends in Korea and global developments</span></p>
+          <p style="margin-top:.35rem"><strong>피터 리 (Peter Lee)</strong> — <span data-ko="">놀공발전소 대표</span><span data-en="">CEO, NOLGONG</span><br>
+          <span data-ko="">'AI 도구와 함께 하는 인간 사유의 변화'</span>
+          <span data-en="">'The shift in human thinking with AI tools'</span></p>
+          <p style="margin-top:.35rem"><strong>Jaidon Lalor</strong> — Blueprint (US)<br>
+          'Form and Cloud: The Machine Mind and Design'</p>
+        </div>
+        <a class="ev-link" href="https://www.jungle.co.kr/magazine/205591" target="_blank">
+          📰 <span data-ko="">디자인정글 매거진 기사 보기</span><span data-en="">Read Design Jungle Article</span> ↗
+        </a>
+        <div class="ev-tags">
+          <span class="tag">#AI</span><span class="tag">#디자인의미래</span>
+          <span class="tag">#서비스디자인</span><span class="tag">#컨퍼런스</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">마루, 서울 · 2023.09.09 SAT</span><span data-en="">Maru, Seoul · Sep 9, 2023</span></div>
+      </div>
+    </div>
+
+    <!-- 9. 첫 네트워킹 2022 -->
+    <div class="ev-item">
+      <div class="ev-date-col">
+        <div class="ev-day">Dec</div>
+        <div class="ev-moy">2022</div>
+      </div>
+      <div>
+        <div class="ev-type" data-ko="">네트워킹 · 첫 모임</div>
+        <div class="ev-type" data-en="">Networking · First Gathering</div>
+        <h3 class="ev-h3" data-ko="">[네트워킹] 서비스디자이너 모이자! 이벤트</h3>
+        <h3 class="ev-h3" data-en="">[Networking] Service Designers, Let's Gather!</h3>
+        <p class="ev-sub" data-ko="">SDD SEOUL 첫 번째 모임 — 청파동 카페 코인시던스</p>
+        <p class="ev-sub" data-en="">SDD Seoul's very first gathering — Café Coincidence, Cheongpa-dong</p>
+        <p class="ev-p" data-ko="">2022년 12월, 다양한 서비스디자이너들이 모여서 네트워킹을 진행하였습니다. 서비스디자이너라면 관심을 가질법한 주제들을 다양한 메뉴판으로 만들어, 순한맛부터 매운맛까지 관심있는 주제에 대해서 각 테이블에 모여서 열띤 토론을 하였습니다.</p>
+        <p class="ev-p" data-en="">In December 2022, service designers gathered for our first networking event. Topics of interest were formatted as "menu items" ranging from mild to spicy — sparking lively table-by-table discussions.</p>
+        <p class="ev-p" data-ko="">많은 분들이 정기적 모임과 2회 개최를 해달라는 요청이 많아서, 계속해서 행사를 이어올 수 있는 원동력이 되었습니다.</p>
+        <p class="ev-p" data-en="">The overwhelming response calling for regular gatherings became the driving force behind SDD Seoul's continued events.</p>
+        <div class="ev-tags">
+          <span class="tag">#네트워킹</span><span class="tag">#첫모임</span><span class="tag">#서비스디자인열정</span>
+        </div>
+        <div class="ev-loc">📍 <span data-ko="">청파동 카페 코인시던스 · 2022.12</span><span data-en="">Café Coincidence, Cheongpa-dong · Dec 2022</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ ARCHIVE ━━━━━━━━━ -->
+<section id="archive">
+  <div class="sec-eyebrow" data-ko="">아카이브</div>
+  <div class="sec-eyebrow" data-en="">Archive</div>
+  <h2 class="sec-title" data-ko="">이벤트 아카이브</h2>
+  <h2 class="sec-title" data-en="">Event Archive</h2>
+  <p class="sec-body" data-ko="">서비스디자인드링크 서울이 진행해온 모든 이벤트의 기록입니다.</p>
+  <p class="sec-body" data-en="">A full record of all events hosted by SDD Seoul.</p>
+  <div class="arch-grid">
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/8121966837080.png" alt="미래 컨텍스트 워크샵 2025" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">워크샵 · 2025</div><div class="arch-tag" data-en="">Workshop · 2025</div>
+        <div class="arch-title" data-ko="">함께 만드는 미래 컨텍스트 워크샵 2025</div>
+        <div class="arch-title" data-en="">Co-designing Futures Context Workshop 2025</div>
+        <div class="arch-date">2025.09.27 · <span data-ko="">서울예술인지원센터</span><span data-en="">Seoul Artists Support Center</span></div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/4da76589fd58f.jpg" alt="SDN NextGen 2025" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">컨퍼런스 · 2025</div><div class="arch-tag" data-en="">Conference · 2025</div>
+        <div class="arch-title">SDD SEOUL × SDN Next Gen Conference 2025</div>
+        <div class="arch-date">2025.04.12 · Agoda</div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/89305d11982d6.png" alt="비르깃 마거 세미나" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">세미나 · 2024</div><div class="arch-tag" data-en="">Seminar · 2024</div>
+        <div class="arch-title" data-ko="">비르깃 마거 초청 세미나 — 공공부문 확산</div>
+        <div class="arch-title" data-en="">Birgit Mager Invited Seminar</div>
+        <div class="arch-date">2024.11.28 · <span data-ko="">코리아디자인센터</span><span data-en="">Korea Design Center</span></div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/784756784434a.jpg" alt="스타트업 인사이트 아웃" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">네트워킹 · 2024</div><div class="arch-tag" data-en="">Networking · 2024</div>
+        <div class="arch-title" data-ko="">SDD SEOUL 스타트업 인사이트 아웃</div>
+        <div class="arch-title" data-en="">SDD SEOUL Startup Insight Out</div>
+        <div class="arch-date">2024.10.18 · Creo Space</div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/b3c42188b37c1.png" alt="SDN NextGen 2024" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">컨퍼런스 · 2024</div><div class="arch-tag" data-en="">Conference · 2024</div>
+        <div class="arch-title">SDD SEOUL × SDN Next Gen Conference 2024</div>
+        <div class="arch-date">2024.04.12 · Maru 180 / 360</div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/c58d33b095d70.jpg" alt="세일보트 워크샵" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">워크샵 · 2024</div><div class="arch-tag" data-en="">Workshop · 2024</div>
+        <div class="arch-title" data-ko="">세일보트 회고 방법론 워크샵 (SDD 사랑방)</div>
+        <div class="arch-title" data-en="">Sailboat Retrospective Workshop (SDD Gathering)</div>
+        <div class="arch-date">2024.06.01 · <span data-ko="">로그아웃 종로</span><span data-en="">Log Out Jongno</span></div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/57edd62389344.jpg" alt="SDD Milan 웨비나" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">웨비나 · 2024</div><div class="arch-tag" data-en="">Webinar · 2024</div>
+        <div class="arch-title" data-ko="">SDD MILAN × SDD SEOUL — 접근성과 포용성</div>
+        <div class="arch-title" data-en="">SDD MILAN × SDD SEOUL — Accessibility &amp; Inclusion</div>
+        <div class="arch-date">2024.03.30 · Online</div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw"><img class="arch-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/8a085946c001d.jpeg" alt="AI와 서비스디자인" loading="lazy"></div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">컨퍼런스 · 2023</div><div class="arch-tag" data-en="">Conference · 2023</div>
+        <div class="arch-title" data-ko="">AI와 서비스디자인의 미래 컨퍼런스</div>
+        <div class="arch-title" data-en="">Future of AI &amp; Service Design Conference</div>
+        <div class="arch-date">2023.09.09 · Maru</div>
+      </div>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-imgw" style="background:var(--bk);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,.2);font-family:&#39;Montserrat&#39;,sans-serif;font-size:10px;letter-spacing:.1em;line-height:1.7">
+          <div style="font-size:1.75rem;margin-bottom:.4rem">🤝</div>
+          <span data-ko="">서비스디자이너<br>모이자!</span>
+          <span data-en="">Let's Gather,<br>Service Designers!</span>
+        </div>
+      </div>
+      <div class="arch-body">
+        <div class="arch-tag" data-ko="">네트워킹 · 2022</div><div class="arch-tag" data-en="">Networking · 2022</div>
+        <div class="arch-title" data-ko="">서비스디자이너 모이자! — SDD SEOUL 첫 모임</div>
+        <div class="arch-title" data-en="">Let's Gather! — SDD SEOUL's First Meeting</div>
+        <div class="arch-date">2022.12 · <span data-ko="">청파동 카페 코인시던스</span><span data-en="">Café Coincidence</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ ABOUT ━━━━━━━━━ -->
+<section id="about" style="background:var(--wh)">
+  <div class="sec-eyebrow" data-ko="">소개</div>
+  <div class="sec-eyebrow" data-en="">About</div>
+  <h2 class="sec-title" data-ko="">서비스디자인드링크 서울</h2>
+  <h2 class="sec-title" data-en="">Service Design Drinks Seoul</h2>
+
+  <div class="about-grid">
+    <div>
+      <p class="sec-body" data-ko="">서비스디자인드링크는 전세계 여러곳에서 자생적으로 열리고 있는 자유로운 서비스디자인 커뮤니티로, 네트워킹, 컨퍼런스, 워크샵이나 사례공유 등 다양한 이벤트와 교류를 하면서 서비스디자인의 확장과 서비스디자이너의 성장을 위해 노력하고 있습니다.</p>
+      <p class="sec-body" data-en="">Service Design Drinks is a grassroots global service design community that runs spontaneously across the world — growing the field through networking, conferences, workshops, and case sharing.</p>
+      <p class="sec-body" style="margin-top:1rem" data-ko="">서비스디자인드링크 서울은 2022년부터 현재까지 다양한 이벤트들을 통해서 한국에서의 서비스디자인의 다양한 활용과 확장, 적용사례를 전파하고 있습니다. 글로벌 커뮤니티들과 연계하여 서비스디자인과 서비스디자이너들의 미래 비전을 이야기하고 있습니다.</p>
+      <p class="sec-body" style="margin-top:1rem" data-en="">SDD Seoul has been spreading diverse applications and cases of service design in Korea since 2022, collaborating with global communities to discuss the future vision of service design and service designers.</p>
+      <div class="about-callout" data-ko="">글로벌 서비스<br>디자인 커뮤니티<small>Seoul, Korea · Since 2022</small></div>
+      <div class="about-callout" data-en="">Global Service<br>Design Community<small>Seoul, Korea · Since 2022</small></div>
+    </div>
+    <div class="about-img-wrap">
+      <!-- 074713bc958d9 — about 섹션 "서비스디자인드링크는 전세계" 직후 이미지 (검증됨) -->
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/074713bc958d9.png" alt="서비스디자인드링크 서울 소개">
+      <div class="about-img-badge">SDD<br>SEOUL</div>
+    </div>
+  </div>
+
+  <!-- 운영진 -->
+  <div class="org-wrap">
+    <div class="org-hdg" data-ko="">서비스디자인드링크 서울 운영진</div>
+    <div class="org-hdg" data-en="">Organizers of SDD Seoul</div>
+    <div class="org-grid">
+      <!-- 정미경 — 9f94841a67d05 (운영진 섹션 배경이미지 소스, 검증됨) -->
+      <div class="org-card">
+        <img class="org-photo" src="./SDD SEOUL — 서비스디자인드링크 서울_files/9f94841a67d05.png" alt="정미경" loading="lazy" onerror="this.style.background=&#39;#1c1c1c&#39;;this.style.minHeight=&#39;230px&#39;">
+        <div class="org-info">
+          <div class="org-name">정미경 🇰🇷</div>
+          <div class="org-role" data-ko="">대학생 서비스디자인학회 크리솔 7~8기 학회장<br>서비스디자인공학과 졸업</div>
+          <div class="org-role" data-en="">President, Crisol Service Design Student Association (7–8th)<br>B.S. in Service Design Engineering</div>
+        </div>
+      </div>
+      <!-- 이지영 — e3c7f22876f77 (검증됨) -->
+      <div class="org-card">
+        <img class="org-photo" src="./SDD SEOUL — 서비스디자인드링크 서울_files/e3c7f22876f77.png" alt="이지영" loading="lazy" onerror="this.style.background=&#39;#1c1c1c&#39;;this.style.minHeight=&#39;230px&#39;">
+        <div class="org-info">
+          <div class="org-name">이지영 🇰🇷</div>
+          <div class="org-role">Product Designer<br>(전) UX&amp;Service Designer @OND Lab<br>Creative Director @iinwe</div>
+        </div>
+      </div>
+      <!-- 정영국 — 640b2ef696e71 (검증됨) -->
+      <div class="org-card">
+        <img class="org-photo" src="./SDD SEOUL — 서비스디자인드링크 서울_files/640b2ef696e71.png" alt="정영국" loading="lazy" onerror="this.style.background=&#39;#1c1c1c&#39;;this.style.minHeight=&#39;230px&#39;">
+        <div class="org-info">
+          <div class="org-name">정영국 🇰🇷</div>
+          <div class="org-role" data-ko="">대표 @디머스<br>객원교수 @정화예대<br>서비스디자인 이사 @시각정보디자인협회</div>
+          <div class="org-role" data-en="">CEO @Deamus<br>Adjunct Professor @Junghwa College<br>Director of Service Design @KDCA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 운영진 갤러리 (gallery widget 1 — 운영진 섹션 직후, 검증됨) -->
+    <div class="org-gallery">
+      <div class="org-gal-label" data-ko="">운영진 &amp; 이벤트 갤러리</div>
+      <div class="org-gal-label" data-en="">Organizer &amp; Event Gallery</div>
+      <div class="org-gal-grid">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/ff866d0774203.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/13e44ffe45387.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/741c50ec6a5bb.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/321f2520d1be4.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/c1cbfeff09661.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/389f3ce4fae4f.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/546f6061274bd.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/32e3c5ed1f5b9.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/d5927cf35f988.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/58d2c380a7787.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/44ed9521dc3ef.png" alt="" loading="lazy">
+        <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/1ebf5844c4987.png" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- 파트너 -->
+  <div class="partners-wrap">
+    <div class="p-hdg" data-ko="">지난 이벤트 파트너들</div>
+    <div class="p-hdg" data-en="">Past Event Partners</div>
+    <!-- 6728cddb5f1e8 — 740×356 파트너 배너 이미지 (검증됨) -->
+    <img class="p-banner" src="./SDD SEOUL — 서비스디자인드링크 서울_files/6728cddb5f1e8.png" alt="지난 이벤트 파트너들" loading="lazy">
+    <!-- 파트너 갤러리 (gallery widget 2 — 파트너들 직후, 검증됨) -->
+    <div class="p-logo-grid">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/41b72df5bfe55.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/fe13ffca90930.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/40f432b97a51d.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/7afa3331173c4.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/f906ae040ac79.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/f0ade6e6ba1b6.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/bb74df971ba4b.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/a2acddbf69826.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/aa33a36f2f52e.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/b59653738758f.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/c542f34da9e1f.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/31a62b148c51d.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/3d8d8ec6eeb56.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/d85b22556a5a5.png" alt="파트너" loading="lazy">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/0db59c0dde719.png" alt="파트너" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ CONTACT ━━━━━━━━━ -->
+<section id="contact">
+  <div class="sec-eyebrow" data-ko="">연락처</div>
+  <div class="sec-eyebrow" data-en="">Contact</div>
+  <h2 class="sec-title" data-ko="">함께 만들어가요</h2>
+  <h2 class="sec-title" data-en="">Let's Build Together</h2>
+  <div class="contact-grid">
+    <div class="cbox">
+      <img src="./SDD SEOUL — 서비스디자인드링크 서울_files/a8efee992ca9c.png" alt="SDD Seoul" style="width:64px;height:64px;object-fit:contain;margin-bottom:1.1rem;display:block" onerror="this.style.display=&#39;none&#39;">
+      <p data-ko="">SDD SEOUL의 이벤트, 파트너십, 발표 기회에 관심 있으신 분들 모두 환영합니다. 아래 이메일로 연락주세요.</p>
+      <p data-en="">Anyone interested in SDD Seoul events, partnerships, or speaking opportunities is welcome. Reach out via email below.</p>
+      <a class="c-email" href="mailto:sddseoul@gmail.com">sddseoul@gmail.com</a>
+      <div class="c-sns">
+        <a class="c-sns-btn" href="https://www.instagram.com/sdd.seoul" target="_blank">Instagram ↗</a>
+        <a class="c-sns-btn" href="https://www.servicedesignseoul.com/" target="_blank">Website ↗</a>
+      </div>
+    </div>
+    <div class="c-right">
+      <p data-ko="">서비스디자인드링크 서울은 워크샵, 컨퍼런스, 세미나, 네트워킹을 통해 서비스디자이너, 기획자, 개발자, 학생 등 다양한 배경의 사람들이 모여 인사이트를 나누고 있습니다.<br><br>이벤트 소식이나 협업 제안은 <strong>sddseoul@gmail.com</strong>으로 보내주세요.</p>
+      <p data-en="">SDD Seoul brings together service designers, planners, developers, and students through workshops, conferences, and networking events.<br><br>For event updates or collaboration proposals, reach us at <strong>sddseoul@gmail.com</strong>.</p>
+      <img class="c-og-img" src="./SDD SEOUL — 서비스디자인드링크 서울_files/047663e79495e.png" alt="SDD SEOUL" onerror="this.style.display=&#39;none&#39;">
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2022–2025 SDD SEOUL — Service Design Drinks Seoul &nbsp;|&nbsp;
+  <a href="mailto:sddseoul@gmail.com">sddseoul@gmail.com</a> &nbsp;|&nbsp;
+  <a href="https://www.instagram.com/sdd.seoul" target="_blank">@sdd.seoul</a>
+</footer>
+
+</div><!-- /main -->
+
+<script>
+/* ── SIDEBAR ── */
+function toggleSB(){
+  document.getElementById('sb').classList.toggle('open');
+  document.getElementById('ovl').classList.toggle('show');
+}
+function closeSB(){
+  document.getElementById('sb').classList.remove('open');
+  document.getElementById('ovl').classList.remove('show');
+}
+function mob(){if(window.innerWidth<=980)closeSB()}
+
+/* ── ACTIVE NAV ON SCROLL ── */
+const secs=document.querySelectorAll('section[id]');
+const navs=document.querySelectorAll('.nav-a');
+let ticking=false;
+window.addEventListener('scroll',()=>{
+  if(ticking)return;
+  ticking=true;
+  requestAnimationFrame(()=>{
+    let cur='';
+    secs.forEach(s=>{if(window.scrollY>=s.offsetTop-260)cur=s.id});
+    navs.forEach(n=>{
+      n.classList.remove('on');
+      const href=n.getAttribute('href');
+      if(href==='#'+cur)n.classList.add('on');
+    });
+    ticking=false;
+  });
+},{passive:true});
+
+/* ── LANGUAGE TOGGLE ── */
+function setLang(lang){
+  document.documentElement.lang=lang;
+  document.getElementById('btn-ko').classList.toggle('active',lang==='ko');
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  localStorage.setItem('sdd-lang',lang);
+}
+// Restore saved language
+(function(){
+  const saved=localStorage.getItem('sdd-lang');
+  if(saved&&saved!=='ko')setLang(saved);
+})();
+</script>
+
+
+</body></html>
